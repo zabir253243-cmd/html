@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Clone</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: #0d1117;
+      color: #c9d1d9;
+    }
+
+    /* Header */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 50px;
+      background-color: #161b22;
+    }
+
+    .logo {
+      color: white;
+      font-weight: bold;
+      font-size: 1.5rem;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    .navbar a {
+      text-decoration: none;
+      color: #c9d1d9;
+      font-weight: 500;
+    }
+
+    .navbar a:hover {
+      color: white;
+    }
+
+    .auth-buttons a {
+      margin-left: 15px;
+      padding: 8px 15px;
+      border-radius: 5px;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .sign-in {
+      color: #c9d1d9;
+      border: 1px solid #30363d;
+    }
+
+    .sign-up {
+      background-color: #238636;
+      color: white;
+    }
+
+    .sign-up:hover {
+      background-color: #2ea043;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 80px;
+      flex-wrap: wrap;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+      color: white;
+    }
+
+    .hero-text p {
+      margin-bottom: 20px;
+      line-height: 1.6;
+      color: #8b949e;
+    }
+
+    .signup-form {
+      display: flex;
+      gap: 10px;
+    }
+
+    .signup-form input {
+      padding: 10px;
+      border: 1px solid #30363d;
+      border-radius: 5px;
+      flex: 1;
+      background-color: #0d1117;
+      color: white;
+    }
+
+    .signup-form button {
+      background-color: #238636;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .signup-form button:hover {
+      background-color: #2ea043;
+    }
+
+    .hero-image img {
+      width: 450px;
+      max-width: 100%;
+      border-radius: 10px;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Features Section */
+    .features {
+      padding: 60px 80px;
+      background-color: #161b22;
+      text-align: center;
+    }
+
+    .features h2 {
+      font-size: 2rem;
+      margin-bottom: 40px;
+      color: white;
+    }
+
+    .feature-grid {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .feature {
+      max-width: 250px;
+      background-color: #0d1117;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0d1117;
+      padding: 20px 50px;
+      border-top: 1px solid #30363d;
+    }
+
+    .footer-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .footer-container ul {
+      display: flex;
+      list-style: none;
+      gap: 15px;
+    }
+
+    .footer-container a {
+      text-decoration: none;
+      color: #8b949e;
+    }
+
+    .footer-container a:hover {
+      color: white;
+    }
+
+    /* MODAL STYLES */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: #161b22;
+      padding: 40px;
+      border-radius: 10px;
+      width: 350px;
+      text-align: center;
+      border: 1px solid #30363d;
+      position: relative;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .modal-content h2 {
+      color: white;
+      margin-bottom: 20px;
+    }
+
+    .modal-content input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      background-color: #0d1117;
+      border: 1px solid #30363d;
+      border-radius: 5px;
+      color: white;
+    }
+
+    .modal-content button {
+      width: 100%;
+      padding: 10px;
+      background-color: #238636;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+
+    .modal-content button:hover {
+      background-color: #2ea043;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 1.5rem;
+      color: #8b949e;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      color: white;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">GitHub</div>
+    <nav>
+      <ul>
+        <li><a href="#">Product</a></li>
+        <li><a href="#">Solutions</a></li>
+        <li><a href="#">Open Source</a></li>
+        <li><a href="#">Pricing</a></li>
+      </ul>
+    </nav>
+    <div class="auth-buttons">
+      <a class="sign-in" id="openSignIn">Sign in</a>
+      <a class="sign-up" id="openSignUp">Sign up</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-text">
+      <h1>Let’s build from here</h1>
+      <p>The world’s leading platform for developers to share code, collaborate, and build software together.</p>
+      <form class="signup-form">
+        <input type="email" placeholder="Email address" required />
+        <button type="submit">Sign up for GitHub</button>
+      </form>
+      <small>By signing up, you agree to our Terms and Privacy Policy.</small>
+    </div>
+    <div class="hero-image">
+      <!-- Replace with your image -->
+      <img src="Screenshot 2025-11-07 115155.png" alt="GitHub illustration" />
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features">
+    <h2>Why developers love GitHub</h2>
+    <div class="feature-grid">
+      <div class="feature">
+        <h3>🌍 Collaborate</h3>
+        <p>Work together across the world with pull requests and issues.</p>
+      </div>
+      <div class="feature">
+        <h3>⚡ Automate</h3>
+        <p>Build, test, and deploy your code automatically with GitHub Actions.</p>
+      </div>
+      <div class="feature">
+        <h3>🧠 Learn</h3>
+        <p>Explore open source projects and learn from millions of developers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <p>© 2025 GitHub Clone | Built with ❤️ using HTML, CSS & JS</p>
+      <ul>
+        <li><a href="#">Terms</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <!-- Sign In Modal -->
+  <div class="modal" id="signInModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeSignIn">&times;</span>
+      <h2>Sign in to GitHub</h2>
+      <input type="text" placeholder="Username or email" required />
+      <input type="password" placeholder="Password" required />
+      <button>Sign in</button>
+    </div>
+  </div>
+
+  <!-- Sign Up Modal -->
+  <div class="modal" id="signUpModal">
+    <div class="modal-content">
+      <span class="close-btn" id="closeSignUp">&times;</span>
+      <h2>Create your account</h2>
+      <input type="text" placeholder="Username" required />
+      <input type="email" placeholder="Email" required />
+      <input type="password" placeholder="Password" required />
+      <button>Sign up</button>
+    </div>
+  </div>
+
+  <script>
+    const signInModal = document.getElementById("signInModal");
+    const signUpModal = document.getElementById("signUpModal");
+    const openSignIn = document.getElementById("openSignIn");
+    const openSignUp = document.getElementById("openSignUp");
+    const closeSignIn = document.getElementById("closeSignIn");
+    const closeSignUp = document.getElementById("closeSignUp");
+
+    openSignIn.onclick = () => signInModal.classList.add("active");
+    openSignUp.onclick = () => signUpModal.classList.add("active");
+    closeSignIn.onclick = () => signInModal.classList.remove("active");
+    closeSignUp.onclick = () => signUpModal.classList.remove("active");
+
+    window.onclick = (e) => {
+      if (e.target === signInModal) signInModal.classList.remove("active");
+      if (e.target === signUpModal) signUpModal.classList.remove("active");
+    };
+  </script>
+</body>
+</html>
